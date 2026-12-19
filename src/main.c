@@ -42,7 +42,7 @@ int main(void) {
 
     initDeck(deck);
     
-    printf("gamba Blackjack 1.0\nDealer must stand on 17\n%s", moves);
+    printf("gamba Blackjack %.1f\nDealer must stand on 17\n%s", VERSION, moves);
 
     while (true) {
         if (new_game) {
@@ -55,21 +55,24 @@ int main(void) {
                 if (chip_hist != 0)
                     balance += (chips - chip_hist);
 
+
                 putchar('\n');
-                
+                printf("---------------------\n");
                 printf("W: %s%d%s | P: %s%d%s | L: %s%d%s\n",
                         green, win, reset,
                         yellow, push, reset,
                         red, loss, reset);
 
                 if (streak) {
-                    printf("Streak: %s%c%s - %s%d%s\n\n",
+                    printf("Streak: %s%c%s - %s%d%s\n",
                             curr_streak == 'W' ? green : red , curr_streak, reset,
                             curr_streak == 'W' ? green : red , streak, reset);
                 } else {
-                    printf("Streak: None\n\n");
+                    printf("Streak: None\n");
                 }
-                        
+                printf("---------------------\n\n");
+
+                
                 printf("%s<<%s Round %d %s>>%s\n",
                         cyan, reset, round, cyan, reset);
 

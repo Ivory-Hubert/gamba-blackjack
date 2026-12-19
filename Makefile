@@ -1,25 +1,32 @@
 SHELL = /usr/bin/env bash
 
-.PHONY: clean strip all
+.PHONY: clean strip plain release
 CC      = gcc
 CCFLAGS = -std=c99 -Wall -Wextra -pedantic -Werror -O2 -MMD -MP
 OUT     = ~/.local/bin/gamba
 
-SRC  = src/main.c
-OBJ  = $(SRC:src/%.c=build/%.o)
-DEPS = $(OBJ:.o=.d)
+SRC  		= src/main.c
+RELEASE_OBJ = $(SRC:src/%.c=build/release/%.o)
+PLAIN_OBJ   = $(SRC:src/%.c=build/plain/%.o)
+DEPS 		= $(RELEASE_OBJ:.o=.d) $(PLAIN_OBJ:.o=.d)
 
-all: $(OBJ)
-	$(CC) $(CCFLAGS) -o $(OUT) $(OBJ)
+release: $(RELEASE_OBJ)
+	$(CC) $(CCFLAGS) -o $(OUT) $(RELEASE_OBJ)
 
-build/%.o: src/%.c | build
+plain: $(PLAIN_OBJ)
+	$(CC) $(CCFLAGS) -DPLAIN_MODE -o $(OUT) $(PLAIN_OBJ)
+
+build/release/%.o: src/%.c | build/release
 	$(CC) $(CCFLAGS) -c $< -o $@
 
-build:
-	mkdir -p build
+build/plain/%.o: src/%.c | build/plain
+	$(CC) $(CCFLAGS) -DPLAIN_MODE -c $< -o $@
+
+build/release build/plain:
+	mkdir -p $@
 
 clean:
-	rm -f build/*.o build/*.d
+	rm -rf build
 
 -include $(DEPS)
 	

@@ -5,13 +5,30 @@
 #include <stdbool.h>
 #include <time.h>
 
+#define VERSION 1.2
 #define DECK_SIZE 52
 
-const char* green  = "\x1b[38;5;78m";
-const char* yellow = "\x1b[38;5;222m";
-const char* red    = "\x1b[38;5;160m";
-const char* cyan   = "\x1b[38;5;14m";
-const char* reset  = "\x1b[m";
+#ifdef PLAIN_MODE
+	const char* green  = "\x1b[1;32m";
+	const char* yellow = "\x1b[1;33m";
+	const char* red    = "\x1b[1;31m";
+	const char* cyan   = "\x1b[1;36m";
+	const char* reset  = "\x1b[m";
+
+	const char* suits[] = {
+		"Clubs", "Diamonds", "Hearts", "Spades"
+	};
+#else
+	const char* green  = "\x1b[38;5;78m";
+	const char* yellow = "\x1b[38;5;222m";
+	const char* red    = "\x1b[38;5;160m";
+	const char* cyan   = "\x1b[38;5;14m";
+	const char* reset  = "\x1b[m";
+	
+	const char* suits[] = {
+		"♣", "♦", "♥", "♠"
+	};
+#endif
 
 const char* moves =
     "Moves:\n"
@@ -29,10 +46,6 @@ typedef enum {
 char curr_streak = 'N';
 int streak       = 0;
 
-
-const char* suits[] = {
-    "♣", "♦", "♥", "♠"
-};
 
 const char* ranks[] = {
     "", "A", "2", "3", "4", "5", "6", "7", "8",
