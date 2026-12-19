@@ -1,0 +1,8 @@
+/gamba
+build/
+
+core
+*.core
+
+src/*~
+src/*.swp
