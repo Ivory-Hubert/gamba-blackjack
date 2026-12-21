@@ -1,8 +1,12 @@
 /gamba
 build/
+docs/dev/
 
 core
 *.core
 
 src/*~
 src/*.swp
+
+# tmp ignore
+data/

@@ -1,3 +1,5 @@
+#pragma once
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -8,49 +10,20 @@
 #define VERSION 1.2
 #define DECK_SIZE 52
 
-#ifdef PLAIN_MODE
-	const char* green  = "\x1b[1;32m";
-	const char* yellow = "\x1b[1;33m";
-	const char* red    = "\x1b[1;31m";
-	const char* cyan   = "\x1b[1;36m";
-	const char* reset  = "\x1b[m";
+extern const char* const green;
+extern const char* const yellow;
+extern const char* const red;
+extern const char* const cyan;
+extern const char* const reset;
 
-	const char* suits[] = {
-		"Clubs", "Diamonds", "Hearts", "Spades"
-	};
-#else
-	const char* green  = "\x1b[38;5;78m";
-	const char* yellow = "\x1b[38;5;222m";
-	const char* red    = "\x1b[38;5;160m";
-	const char* cyan   = "\x1b[38;5;14m";
-	const char* reset  = "\x1b[m";
-	
-	const char* suits[] = {
-		"♣", "♦", "♥", "♠"
-	};
-#endif
+extern const char* const suits[];
+extern const char* const moves;
+extern const char* const ranks[];
 
-const char* moves =
-    "Moves:\n"
-    "h - hit\n"
-    "s - stand\n"
-    "d - double\n"
-    "x - surrender\n"
-    "q - quit\n";
 
-    
 typedef enum {
     WIN = 1, LOSS
 } StreakResult;
-
-char curr_streak = 'N';
-int streak       = 0;
-
-
-const char* ranks[] = {
-    "", "A", "2", "3", "4", "5", "6", "7", "8",
-    "9", "10", "J", "Q", "K"
-};
 
 typedef enum {
     CLUBS, DIAMONDS, HEARTS, SPADES
@@ -67,8 +40,11 @@ typedef struct {
     int value;
 } Card;
 
-Card deck[DECK_SIZE];
-int deck_pos;
+extern char curr_streak;
+extern int streak;
+
+extern Card deck[DECK_SIZE];
+extern int deck_pos;
 
 
 Card pickCard(char* buffer, size_t size);

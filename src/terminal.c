@@ -1,4 +1,4 @@
-/* gamba-blackjack - A text-based terminal blackjack game
+/* Gamba Blackjack - A text-based terminal blackjack game
  * Copyright (C) 2026 Ivori Huobolainen
  * Licensed under the GNU GPL v3 or later
  *
@@ -42,7 +42,7 @@ int main(void) {
 
     initDeck(deck);
     
-    printf("gamba Blackjack %.1f\nDealer must stand on 17\n%s", VERSION, moves);
+    printf("Gamba Blackjack %.1f\nDealer must stand on 17\n%s", VERSION, moves);
 
     while (true) {
         if (new_game) {
@@ -56,8 +56,7 @@ int main(void) {
                     balance += (chips - chip_hist);
 
 
-                putchar('\n');
-                printf("---------------------\n");
+                printf("\n---------------------\n");
                 printf("W: %s%d%s | P: %s%d%s | L: %s%d%s\n",
                         green, win, reset,
                         yellow, push, reset,
@@ -256,76 +255,4 @@ int main(void) {
         puts("GG, come back");
         
     return 0;
-}
-
-Card pickCard(char* buffer, size_t size) {
-    if (deck_pos >= DECK_SIZE) {
-        shuffleDeck(deck);
-    }
-    
-    Card c = deck[deck_pos++];
-
-    snprintf(buffer, size, "%s of %s",
-             ranks[c.rank], suits[c.suit]);
-    return c;
-}
-
-int handValue(const Card* hand, int count) {
-    int total = 0;
-    int aces = 0;
-
-    for (int i = 0; i < count; i++) {
-        total += hand[i].value;
-        if (hand[i].rank == ACE)
-            aces++;
-    }
-
-    while (total > 21 && aces > 0) {
-        total -= 10;
-        aces--;
-    }
-
-    return total;
-}
-
-void initDeck(Card* deck) {
-    int i = 0;
-    for (int s = 0; s < 4; s++) {
-        for (int r = ACE; r <= KING; r++) {
-            deck[i].rank = r;
-            deck[i].suit = s;
-            deck[i].value = (r >= JACK ? 10 : r);
-            if (r == ACE) deck[i].value = 11;
-            i++;
-        }
-    }
-}
-
-void shuffleDeck(Card* deck) {
-    deck_pos = 0;
-    for (int i = DECK_SIZE - 1; i > 0; i--) {
-        int j = rand() % (i + 1);
-        Card tmp = deck[i];
-        deck[i] = deck[j];
-        deck[j] = tmp;
-    }
-}
-
-void streakCounter(StreakResult type) {
-    if (type == WIN) {
-        if (curr_streak == 'W') {
-            streak++;
-        } else {
-            curr_streak = 'W';
-            streak = 1;
-        }
-    }
-    else if (type == LOSS) {
-        if (curr_streak == 'L') {
-            streak++;
-        } else {
-            curr_streak = 'L';
-            streak = 1;
-        }
-    }
 }
